@@ -1,4 +1,6 @@
-Analyzing the whole script would be cumbersome, but a dynamic editor for a part of a script could be useful
+Analysing the whole script would be cumbersome, but a dynamic editor for a part of a script(small snippet) could be useful.
+
+Also main model could be calculated and rendered, and if snippet changes it is ok only to recalculate it, and main model can be left as-is.
 
 sample script
 ```js
