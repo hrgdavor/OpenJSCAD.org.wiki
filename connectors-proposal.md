@@ -1,5 +1,3 @@
-I agree with the direction from the perspective, as it is wasteful to generate bunch of connectors in advance and transform them all over the place. It should be something that happens only when needed.
-
 What we really need are connector generators for each built-in geometry, and a pattern for modules that provide custom geometries to follow suit and provide own factories. This way connectors are a wrapper layer on top of the solids, and changes to connectors code-base would not affect geometries. A connector generator is useful, because different geometries have different logical places where connectors could be and how to calculate their position
  - generator is created by providing the identical parameters one would provide for the geometry
  - generator creates the geometry (cuboid, sphere, cylinder, ...etc) but uses the provided parameters to calculate a connector based on some logic that makes sense for that geometry
@@ -31,18 +29,37 @@ My preferred shortcut for aligning models that I already use in jscad scripts:
 
 Code using connectors that would be equal to creating a cuboid with size: [10,10,10]
 ```js
-// basically the default xyz origin
-let world = new Connector()
+let world = new Connector() // the default xyz origin
 let cuboid = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]})
-world.add(cuboid.get('')) //center connector
+world.add(cuboid.get(''))  //center connector
 return world;
 ```
+![image](https://user-images.githubusercontent.com/2480762/120854234-c9f3ac00-c574-11eb-8117-1a0b88824f05.png)
 
+Although it looks as overkill it gets better when you start moving things
+```js
+let world = new Connector() // the default xyz origin
+let cuboid = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]})
+world.add(cuboid.get('BSW','B'))  // bottom-south-west corner facing down(B)
+return world;
 ```
+![image](https://user-images.githubusercontent.com/2480762/120854345-ebed2e80-c574-11eb-9437-00afdccfe335.png)
 
+
+The magic happens when you add cone to the East face of the cube
+```js
+let world = new Connector() // the default xyz origin
 let cone    = cylinderConnector({height:10, startRadius: [5,5], endRadius:[1]})
-
+let cuboid = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]})
+let eastFace = cuboid.get('E') // the created connector is also automatically child of cube
+eastFace.add(cone.get('B')) // cone is a child of cube now
+world.add(cuboid.get('BSW','B'))  // bottom-south-west corner facing down(B)
+return world;
 ```
+![image](https://user-images.githubusercontent.com/2480762/120854365-f4456980-c574-11eb-840b-a9eebbc931c0.png)
+
+
+
 
 
 
