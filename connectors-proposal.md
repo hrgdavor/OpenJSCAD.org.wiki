@@ -58,7 +58,17 @@ return world;
 ```
 ![image](https://user-images.githubusercontent.com/2480762/120854365-f4456980-c574-11eb-840b-a9eebbc931c0.png)
 
-
+could be shortened, but maybe less clear
+```js
+// create cuboid, but use bottom-south-west corner  to place it at xyz origin
+// facing down because first letter(B) is for direction, rest for location
+let cuboid = cuboidConnector({size:[10,10,10]}, 'BBSW') 
+// create cone with bottom as origin, instead of center
+let cone   = cylinderConnector({height:10, startRadius: [5,5], endRadius:[1,1]},'B')
+// the created East side connector is also automatically child of cube, so adding to it is like adding to cube
+cuboid.add(cone,'E')
+return cuboid;
+```
 
 
 
