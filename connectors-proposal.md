@@ -65,7 +65,7 @@ could be shortened, but maybe less clear
 let cuboid = cuboidConnector({size:[10,10,10]}, 'BBSW') 
 // create cone with bottom as origin, instead of center
 let cone   = cylinderConnector({height:10, startRadius: [5,5], endRadius:[1,1]},'B')
-// the created East side connector is also automatically child of cube, so adding to it is like adding to cube
+// add cone to East side
 cuboid.add(cone,'E')
 return cuboid;
 ```
