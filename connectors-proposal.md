@@ -26,7 +26,7 @@ My preferred shortcut for aligning models that I already use in jscad scripts th
 
 Code using connectors that would be equal to creating a cuboid with size: [10,10,10]
 ```js
-let cube = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]})
+let cube = cuboidConnector({size:[10,10,10]})
 return cube;
 ```
 ![image](https://user-images.githubusercontent.com/2480762/120854234-c9f3ac00-c574-11eb-8117-1a0b88824f05.png)
@@ -35,7 +35,7 @@ Although it looks similar it gets better when you start moving things
 ```js
 // create cuboid, but use bottom-south-west corner  to place it at xyz origin.
 // it facing down because first letter(B) is for direction, the rest are for location
-let cube = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]}, 'BBSW')
+let cube = cuboidConnector({size:[10,10,10]}, 'BBSW')
 return cube
 ```
 ![image](https://user-images.githubusercontent.com/2480762/120854345-ebed2e80-c574-11eb-9437-00afdccfe335.png)
@@ -45,7 +45,7 @@ The magic happens when you add cone to the East face of the cube
 ```js
 // create cuboid, but use bottom-south-west corner  to place it at xyz origin
 // facing down because first letter(B) is for direction, rest for location
-let cube = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]}, 'BBSW')
+let cube = cuboidConnector({size:[10,10,10]}, 'BBSW')
 let cone    = cylinderConnector({height:10, startRadius: [5,5], endRadius:[1]})
 // align cube by fixating at East side of cube, and moving bottom of the cone there
 cone = align(cube, 'E',cone, 'B') // original cone is not touched, a copy is created
@@ -54,13 +54,11 @@ return [cube, cone];
 ```
 ![image](https://user-images.githubusercontent.com/2480762/120854365-f4456980-c574-11eb-840b-a9eebbc931c0.png)
 
-
 Add a sphere on top of the cone
 ```js
-let cube = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]}, 'BBSW')
+let cube = cuboidConnector({size:[10,10,10]}, 'BBSW')
 let cone    = cylinderConnector({height:10, startRadius: [5,5], endRadius:[1]})
 cone = align(cube,'E', cone, 'B') // original cone is not touched, a copy is created
 return [cube, cone, align(cone,'T',sphere())];
 ```
 ![image](https://user-images.githubusercontent.com/2480762/120918369-11308880-c6ac-11eb-9db9-d790c7f7dcb0.png)
-
