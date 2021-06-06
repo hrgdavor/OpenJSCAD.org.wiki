@@ -54,3 +54,13 @@ return [cube, cone];
 ```
 ![image](https://user-images.githubusercontent.com/2480762/120854365-f4456980-c574-11eb-840b-a9eebbc931c0.png)
 
+
+Add a sphere on top of the cone
+```js
+let cube = cuboidConnector({height:10, startRadius: [5,5], endRadius:[1]}, 'BBSW')
+let cone    = cylinderConnector({height:10, startRadius: [5,5], endRadius:[1]})
+cone = align(cube,'E', cone, 'B') // original cone is not touched, a copy is created
+return [cube, cone, align(cone,'T',sphere())];
+```
+![image](https://user-images.githubusercontent.com/2480762/120918369-11308880-c6ac-11eb-9db9-d790c7f7dcb0.png)
+
